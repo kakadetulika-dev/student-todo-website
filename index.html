@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student To-Do List</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Our custom stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div id="loginPage" class="page active">
+    <div class="card">
+      <h1 class="logo">📚 StudyDo</h1>
+      <h2>Welcome Back!</h2>
+      <p class="subtitle">Log in to access your tasks</p>
+
+      <!-- Error message box (hidden by default) -->
+      <div id="loginError" class="error-msg hidden">Invalid email or password.</div>
+
+      <input type="email" id="loginEmail" placeholder="Email Address" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button class="btn btn-primary" onclick="login()">Login</button>
+
+      <p class="switch-link">Don't have an account? <a href="#" onclick="showPage('signupPage')">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- ========== SIGNUP PAGE ========== -->
+  <div id="signupPage" class="page">
+    <div class="card">
+      <h1 class="logo">📚 StudyDo</h1>
+      <h2>Create Account</h2>
+      <p class="subtitle">Start organizing your studies today</p>
+
+      <!-- Error message box (hidden by default) -->
+      <div id="signupError" class="error-msg hidden"></div>
+
+      <input type="text" id="signupName" placeholder="Full Name" />
+      <input type="email" id="signupEmail" placeholder="Email Address" />
+      <input type="password" id="signupPassword" placeholder="Password" />
+      <button class="btn btn-primary" onclick="signup()">Sign Up</button>
+
+      <p class="switch-link">Already have an account? <a href="#" onclick="showPage('loginPage')">Login</a></p>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD PAGE ========== -->
+  <div id="dashboardPage" class="page">
+
+    <!-- Top Header Bar -->
+    <header class="header">
+      <h1>📚 Student To-Do List</h1>
+      <div class="header-actions">
+        <!-- Dark mode toggle -->
+        <button class="btn btn-icon" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+        <!-- Motivation button -->
+        <button class="btn btn-secondary" onclick="showMotivation()">💡 Motivate Me</button>
+        <!-- Logout button -->
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+
+      <!-- Welcome message -->
+      <p id="welcomeMsg" class="welcome-msg"></p>
+
+      <!-- Task Stats -->
+      <div class="stats-bar">
+        <span id="taskStats">0 / 0 tasks completed</span>
+      </div>
+
+      <!-- Add Task Form Card -->
+      <div class="card form-card">
+        <h3>Add New Task</h3>
+        <input type="text" id="taskInput" placeholder="What do you need to do?" />
+
+        <div class="form-row">
+          <!-- Subject Dropdown -->
+          <select id="subjectSelect">
+            <option value="">📖 Subject</option>
+            <option value="Math">Math</option>
+            <option value="Science">Science</option>
+            <option value="English">English</option>
+            <option value="Coding">Coding</option>
+            <option value="History">History</option>
+            <option value="Physics">Physics</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <!-- Priority Dropdown -->
+          <select id="prioritySelect">
+            <option value="">🔥 Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+
+          <!-- Due Date -->
+          <input type="date" id="dueDateInput" />
+        </div>
+
+        <button class="btn btn-primary" onclick="addTask()">+ Add Task</button>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="btn filter-btn active" onclick="filterTasks('all', this)">All</button>
+        <button class="btn filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+        <button class="btn filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+      </div>
+
+      <!-- Task List -->
+      <ul id="taskList" class="task-list"></ul>
+
+    </div>
+  </div>
+
+  <!-- Our custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

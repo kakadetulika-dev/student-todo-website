@@ -1,0 +1,542 @@
+/* =============================================
+   IMPORTS & RESET
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =============================================
+   ROOT VARIABLES (Light Mode)
+   ============================================= */
+:root {
+  --bg: linear-gradient(135deg, #e0f0ff 0%, #fce4ff 100%);
+  --card-bg: #ffffff;
+  --text: #2d2d2d;
+  --text-muted: #888;
+  --border: #e0e0e0;
+  --input-bg: #f9f9f9;
+  --primary: #7c6ff7;
+  --primary-dark: #5a52d5;
+  --danger: #ff6b6b;
+  --danger-dark: #e04f4f;
+  --secondary: #f0edff;
+  --secondary-text: #7c6ff7;
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+  --radius: 16px;
+}
+
+/* =============================================
+   DARK MODE VARIABLES
+   ============================================= */
+body.dark {
+  --bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --card-bg: #1e1e2e;
+  --text: #e0e0e0;
+  --text-muted: #888;
+  --border: #333;
+  --input-bg: #2a2a3e;
+  --secondary: #2a2a3e;
+  --secondary-text: #a89ff7;
+  --shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* =============================================
+   BASE BODY
+   ============================================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* =============================================
+   PAGE TRANSITIONS
+   ============================================= */
+.page {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  min-height: 100vh;
+}
+
+.page.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  opacity: 1;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 440px;
+  transition: background 0.3s ease;
+}
+
+.form-card {
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+/* =============================================
+   LOGO & HEADINGS
+   ============================================= */
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* =============================================
+   INPUTS & SELECTS
+   ============================================= */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124, 111, 247, 0.15);
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #7c6ff7, #a78bfa);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(124, 111, 247, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #5a52d5, #7c6ff7);
+  box-shadow: 0 6px 20px rgba(124, 111, 247, 0.5);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--secondary-text);
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+
+.btn-secondary:hover {
+  background: #e0d9ff;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #e04f4f, #ff6b6b);
+}
+
+.btn-icon {
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* =============================================
+   ERROR MESSAGE
+   ============================================= */
+.error-msg {
+  background: #ffe0e0;
+  color: #cc0000;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.hidden { display: none; }
+
+/* =============================================
+   SWITCH LINK
+   ============================================= */
+.switch-link {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.switch-link a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.header {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s ease;
+}
+
+.header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* =============================================
+   DASHBOARD LAYOUT
+   ============================================= */
+#dashboardPage {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+#dashboardPage.active {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.dashboard-container {
+  max-width: 760px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 0 20px 60px;
+}
+
+.welcome-msg {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* =============================================
+   STATS BAR
+   ============================================= */
+.stats-bar {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* =============================================
+   FORM ROW
+   ============================================= */
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-row select,
+.form-row input[type="date"] {
+  flex: 1;
+  min-width: 120px;
+  margin: 8px 0;
+}
+
+/* =============================================
+   FILTER BAR
+   ============================================= */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  background: var(--card-bg);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* =============================================
+   TASK LIST & TASK ITEMS
+   ============================================= */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Slide-in animation when a task is added */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.task-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: slideIn 0.35s ease forwards;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+/* Completed task styling */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-item.completed {
+  opacity: 0.7;
+}
+
+/* Checkbox */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Task content area */
+.task-content {
+  flex: 1;
+}
+
+.task-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   PRIORITY BADGES
+   ============================================= */
+.badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge-high   { background: #ffe0e0; color: #cc0000; }
+.badge-medium { background: #fff3e0; color: #cc6600; }
+.badge-low    { background: #e0f7ea; color: #007a33; }
+
+body.dark .badge-high   { background: #4a1a1a; color: #ff8a8a; }
+body.dark .badge-medium { background: #4a3000; color: #ffb74d; }
+body.dark .badge-low    { background: #0d3320; color: #66bb6a; }
+
+/* =============================================
+   TASK ACTION BUTTONS
+   ============================================= */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-edit {
+  background: #e8f4ff;
+  color: #0077cc;
+}
+
+.btn-edit:hover {
+  background: #cce6ff;
+}
+
+.btn-delete {
+  background: #ffe0e0;
+  color: #cc0000;
+}
+
+.btn-delete:hover {
+  background: #ffcccc;
+}
+
+body.dark .btn-edit   { background: #1a3a4a; color: #66b3ff; }
+body.dark .btn-delete { background: #4a1a1a; color: #ff8a8a; }
+
+/* Inline edit input */
+.edit-input {
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  border: 1.5px solid var(--primary);
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+/* =============================================
+   RESPONSIVE — MOBILE
+   ============================================= */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .header h1 {
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 28px 22px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .task-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-actions {
+    align-self: flex-end;
+  }
+}
